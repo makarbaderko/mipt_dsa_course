@@ -12,15 +12,15 @@ int main() {
   std::vector<long long> b(n);
   std::vector<long long> delta(n);
 
-  for (int i = 0; i < n; i++) {
+  for (int i = 0; i < n; ++i) {
     std::cin >> a[i];
   }
 
-  for (int i = 0; i < n; i++) {
+  for (int i = 0; i < n; ++i) {
     std::cin >> b[i];
   }
 
-  for (int i = 0; i < n; i++) {
+  for (int i = 0; i < n; ++i) {
     delta[i] = b[i] - a[i];
   }
 
