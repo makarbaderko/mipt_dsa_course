@@ -11,7 +11,7 @@ int main() {
   std::cin >> n;
   std::vector<double> arr(n);
 
-  for (int i = 0; i < n; i++) {
+  for (int i = 0; i < n; ++i) {
     std::cin >> arr[i];
   }
 
@@ -20,14 +20,14 @@ int main() {
   prefix_log[0] = 0;
 
   // prefix_log[i] = ln (a[0] * ... * a[i-1])
-  for (int i = 1; i < n + 1; i++) {
+  for (int i = 1; i < n + 1; ++i) {
     prefix_log[i] = prefix_log[i - 1] + std::log(arr[i - 1]);
   }
 
   // Requests
   int q;
   std::cin >> q;
-  for (int i = 0; i < q; i++) {
+  for (int i = 0; i < q; ++i) {
     int l;
     int r;
     std::cin >> l >> r;
