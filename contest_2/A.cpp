@@ -12,22 +12,22 @@ std::vector<std::pair<int, int>> Merge(
   while (i < (int)arr1.size() || j < (int)arr2.size()) {
     if (i == (int)arr1.size()) {
       merged[i + j] = arr2[j];
-      j++;
+      ++j;
       continue;
     }
 
     if (j == (int)arr2.size()) {
       merged[i + j] = arr1[i];
-      i++;
+      ++i;
       continue;
     }
 
     if (arr1[i] <= arr2[j]) {
       merged[i + j] = arr1[i];
-      i++;
+      ++i;
     } else {
       merged[i + j] = arr2[j];
-      j++;
+      ++j;
     }
   }
 
@@ -53,7 +53,7 @@ int main() {
 
   std::vector<std::pair<int, int>> arr(n);
 
-  for (int i = 0; i < n; i++) {
+  for (int i = 0; i < n; ++i) {
     std::cin >> arr[i].first >> arr[i].second;
   }
 
