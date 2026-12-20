@@ -15,9 +15,9 @@ int main() {
 
   std::vector<int> deletions(n);
 
-  for (int i = 0; i < n; i++) {
+  for (int i = 0; i < n; ++i) {
     std::cin >> deletions[i];
-    deletions[i]--;  // 0-based
+    --deletions[i];  // 0-based
   }
 
   int left = 0;
@@ -29,15 +29,15 @@ int main() {
 
     std::vector<int> deleted(n, 0);
 
-    for (int i = 0; i < mid; i++) {
+    for (int i = 0; i < mid; ++i) {
       deleted[deletions[i]] = 1;
     }
 
     int j = 0;
 
-    for (int i = 0; i < n; i++) {
+    for (int i = 0; i < n; ++i) {
       if ((deleted[i] == 0) && j < (int)t.size() && s[i] == t[j]) {
-        j++;
+        ++j;
       }
     }
 
