@@ -4,12 +4,12 @@
 // Simple-sort to sort the vectors with five elements (inplace)
 
 void InsertionSort(std::vector<int>& arr, int l, int r) {
-  for (int i = l + 1; i < r; i++) {
+  for (int i = l + 1; i < r; ++i) {
     int tmp = arr[i];
     int j = i - 1;
     while (j >= l && arr[j] > tmp) {
       arr[j + 1] = arr[j];
-      j--;
+      --j;
     }
 
     arr[j + 1] = tmp;
@@ -43,7 +43,7 @@ int DQS(std::vector<int>& arr, int k) {
   m.reserve(n / 2);
   r.reserve(n / 2);
 
-  for (int i = 0; i < n; i++) {
+  for (int i = 0; i < n; ++i) {
     if (arr[i] < pivot) {
       l.push_back(arr[i]);
     } else if (arr[i] == pivot) {
@@ -79,9 +79,9 @@ int main() {
   std::vector<int> arr(n);
   std::cin >> arr[0] >> arr[1];
 
-  k--;
+  --k;
 
-  for (int i = 2; i < n; i++) {
+  for (int i = 2; i < n; ++i) {
     arr[i] = ((long long)arr[i - 1] * c1 + (long long)arr[i - 2] * c2) % (c3);
   }
 
