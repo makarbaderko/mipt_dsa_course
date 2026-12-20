@@ -18,26 +18,26 @@ void CountingSortByByte(std::vector<uint64_t>& arr, int byte) {
 
   for (uint64_t x : arr) {
     int byte_value = ExtractByteValue(x, byte);
-    buckets[byte_value]++;
+    ++buckets[byte_value];
   }
 
   // Turn the bucket list into bucket prefix sum list to store bucket boundaries
-  for (int i = 1; i < cByteValues; i++) {
+  for (int i = 1; i < cByteValues; ++i) {
     buckets[i] += buckets[i - 1];
   }
 
-  for (int i = (int)(arr.size()) - 1; i >= 0; i--) {
+  for (int i = (int)(arr.size()) - 1; i >= 0; --i) {
     int byte_value = ExtractByteValue(arr[i], byte);
     sorted[buckets[byte_value] - 1] =
         arr[i];  // right boundary of previous bucket
-    buckets[byte_value]--;
+    --buckets[byte_value];
   }
 
   std::swap(arr, sorted);
 }
 
 void RadixSort(std::vector<uint64_t>& arr) {
-  for (int byte = 0; byte < cBytesInNumber; byte++) {
+  for (int byte = 0; byte < cBytesInNumber; ++byte) {
     CountingSortByByte(arr, byte);
   }
 }
@@ -51,13 +51,13 @@ int main() {
 
   std::vector<uint64_t> arr(n);
 
-  for (int i = 0; i < n; i++) {
+  for (int i = 0; i < n; ++i) {
     std::cin >> arr[i];
   }
 
   RadixSort(arr);
 
-  for (int i = 0; i < n; i++) {
+  for (int i = 0; i < n; ++i) {
     std::cout << arr[i] << " ";
   }
 
